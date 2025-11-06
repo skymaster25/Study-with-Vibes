@@ -1,0 +1,228 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Study Vibes — Study Motivation & Hacks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #f6f7fb; --bg2: #0b0f16; --card: rgba(255,255,255,0.85);
+      --muted: #6b7280; --accent1: #7c5cff; --accent2:#00d4ff; --glass: rgba(255,255,255,0.08);
+      --radius:16px;
+    }
+    /* Mixed light/dark theme using layered gradients */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;color:#0b1220;background:linear-gradient(180deg, #f8fafc 0%, #eef2ff 45%, rgba(11,15,22,0.88) 100%);}
+    .wrap{max-width:1100px;margin:28px auto;padding:22px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.12));box-shadow:0 10px 40px rgba(2,6,23,0.18);backdrop-filter: blur(6px)}header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:20px;box-shadow:0 6px 18px rgba(124,92,255,0.2)}
+h1{margin:0;font-size:18px}
+nav{display:flex;gap:12px}
+nav a{padding:8px 12px;border-radius:10px;text-decoration:none;color:inherit;font-weight:600}
+.actions{display:flex;gap:10px;align-items:center}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,0.06)}
+button.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;color:white;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer}
+
+main{display:grid;grid-template-columns:1fr 340px;gap:20px;margin-top:18px}
+.panel{background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6));border-radius:var(--radius);padding:18px;box-shadow:0 8px 30px rgba(8,12,20,0.06)}
+
+.hero{padding:28px;border-radius:14px;background:linear-gradient(135deg, rgba(124,92,255,0.12), rgba(0,212,255,0.08));display:flex;flex-direction:column;gap:12px}
+.hero h2{margin:0;font-size:28px}
+.hero p{margin:0;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{background:rgba(255,255,255,0.6);padding:6px 10px;border-radius:999px;font-weight:600}
+
+.list{display:flex;flex-direction:column;gap:12px}
+.card{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));border:1px solid rgba(11,15,22,0.03)}
+.card h3{margin:0 0 6px 0}
+.small{font-size:13px;color:var(--muted)}
+
+aside .panel{position:sticky;top:28px}
+.focus-music{height:160px;border-radius:10px;background:linear-gradient(180deg, rgba(11,15,22,0.04), rgba(11,15,22,0.02));display:flex;align-items:center;justify-content:center}
+
+footer{margin-top:16px;color:var(--muted);font-size:13px;text-align:center}
+
+/* Navigation anchor targets */
+section{margin-bottom:18px}
+
+/* Dark accent overlay & toggle */
+.dark-mode{--panel-bg: #071021}
+
+/* Responsive */
+@media(max-width:900px){main{grid-template-columns:1fr} aside{order:2}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">SV</div>
+        <div>
+          <h1>Study Vibes</h1>
+          <div style="font-size:13px;color:var(--muted)">Aesthetic tips • Motivation • Focus hacks</div>
+        </div>
+      </div><div class="actions">
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#hacks">Study Hacks</a>
+      <a href="#motivation">Motivation</a>
+      <a href="#music">Focus Music</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="toggle" title="Toggle theme">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input id="themeToggle" type="checkbox" style="display:none">
+        <div id="themePill" style="width:48px;height:26px;background:linear-gradient(90deg,var(--accent1),var(--accent2));border-radius:999px;display:flex;align-items:center;padding:3px;box-shadow:0 6px 18px rgba(124,92,255,0.12)">
+          <div id="knob" style="width:20px;height:20px;background:white;border-radius:50%;transform:translateX(0);transition:transform 200ms"></div>
+        </div>
+      </label>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div>
+    <section id="home" class="panel hero">
+      <h2>Find your focus. Study smarter, not harder.</h2>
+      <p>Quick, aesthetic study routines, motivation boosters, and micro-hacks that actually work. Start small — build momentum.</p>
+      <div class="chips">
+        <div class="chip">Pomodoro</div>
+        <div class="chip">Active Recall</div>
+        <div class="chip">Deep Work</div>
+        <div class="chip">Night Mode</div>
+      </div>
+    </section>
+
+    <section id="hacks" class="panel">
+      <h3>Study Hacks — quick wins</h3>
+      <div class="list">
+        <div class="card">
+          <h4>1. Micro-Goals (25-min Pomodoro)</h4>
+          <div class="small">Break tasks into 25-minute sessions. Use 5-minute breaks. After 4 sessions, take a longer break.</div>
+        </div>
+        <div class="card">
+          <h4>2. Active Recall + Spaced Repetition</h4>
+          <div class="small">Create short flashcards and test yourself. Focus on retrieval, not rereading notes.</div>
+        </div>
+        <div class="card">
+          <h4>3. Two-Minute Setup Rule</h4>
+          <div class="small">Spend two minutes preparing your desk and mindset before each session — it removes friction.</div>
+        </div>
+        <div class="card">
+          <h4>4. The 80/20 Review</h4>
+          <div class="small">Identify the 20% of topics that matter most and spend 80% of your review time there.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="motivation" class="panel">
+      <h3>Motivation — short boosts</h3>
+      <div class="list">
+        <div class="card"><strong>Daily Ritual:</strong> Start with 5 minutes of planning + a single doable task.</div>
+        <div class="card"><strong>Visual Progress:</strong> Use a habit tracker. Seeing streaks motivates you more than willpower.</div>
+        <div class="card"><strong>Quick Wins:</strong> Always finish the hardest task first, then reward yourself.</div>
+        <div class="card"><strong>Quote:</strong> "Small daily improvements are the key to long-term success."</div>
+      </div>
+    </section>
+
+    <section id="music" class="panel">
+      <h3>Focus Music</h3>
+      <div class="card">
+        <p class="small">Play ambient beats to help you concentrate. (You can replace the src with your favorite playlist.)</p>
+        <div style="border-radius:10px;overflow:hidden">
+          <iframe width="100%" height="172" src="https://www.youtube.com/embed/5qap5aO4i9A" title="lofi hip hop" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="panel">
+      <h3>About Study Vibes</h3>
+      <p class="small">Built for students who want a calm, effective place to learn better study habits. Use the tips here, personalize them, and build your routine.</p>
+    </section>
+  </div>
+
+  <aside>
+    <div class="panel">
+      <h4>Quick Tools</h4>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+        <button class="primary" id="startPom">Start 25-min Pomodoro</button>
+        <button id="downloadHTML">Download HTML</button>
+      </div>
+      <div style="margin-top:14px">
+        <h4 style="margin-bottom:8px">Top Tip</h4>
+        <div class="small">Use active recall: write questions, not answers. Test yourself — even if you feel unsure.</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <h4>Motivational Card</h4>
+      <div style="padding:14px;border-radius:10px;background:linear-gradient(180deg,rgba(124,92,255,0.12),rgba(0,212,255,0.06))">
+        <strong style="font-size:16px">Today’s Focus</strong>
+        <p class="small" style="margin-top:8px">Pick 1 topic. Study it for 3 Pomodoros. Teach it to an imaginary class.</p>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>Made with ✨ for students • Study Vibes</footer>
+
+  </div><script>
+// Simple interactions: theme toggle, pomodoro, download
+const toggle = document.getElementById('themeToggle');
+const knob = document.getElementById('knob');
+const pill = document.getElementById('themePill');
+const root = document.documentElement;
+
+// Initialize theme state from localStorage
+let dark = localStorage.getItem('sv_theme') === 'dark';
+applyTheme();
+
+toggle.addEventListener('change', ()=>{ dark = !dark; applyTheme(); localStorage.setItem('sv_theme', dark ? 'dark' : 'light'); });
+
+function applyTheme(){
+  if(dark){
+    knob.style.transform = 'translateX(22px)';
+    document.body.style.background = 'linear-gradient(180deg, #0b1220 0%, #071021 60%)';
+    document.querySelectorAll('.panel').forEach(p=>{ p.style.background = 'linear-gradient(180deg, rgba(11,15,22,0.6), rgba(11,15,22,0.42))'; p.style.color = '#e6eef8'; p.style.border = '1px solid rgba(255,255,255,0.03)'; });
+    document.querySelectorAll('.card').forEach(c=>{ c.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))'; c.style.color = '#dbeafe'; });
+    document.querySelectorAll('.chip').forEach(ch=>{ ch.style.background = 'rgba(255,255,255,0.04)'; });
+  } else {
+    knob.style.transform = 'translateX(0)';
+    document.body.style.background = 'linear-gradient(180deg, #f8fafc 0%, #eef2ff 45%, rgba(11,15,22,0.88) 100%)';
+    document.querySelectorAll('.panel').forEach(p=>{ p.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6))'; p.style.color = '#0b1220'; p.style.border = '1px solid rgba(11,15,22,0.03)'; });
+    document.querySelectorAll('.card').forEach(c=>{ c.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8))'; c.style.color = '#0b1220'; });
+    document.querySelectorAll('.chip').forEach(ch=>{ ch.style.background = 'rgba(255,255,255,0.6)'; });
+  }
+}
+
+// Pomodoro simple timer
+let timer = null;
+document.getElementById('startPom').addEventListener('click', ()=>{
+  if(timer){ clearInterval(timer); timer = null; alert('Pomodoro stopped'); return; }
+  let remaining = 25*60; // seconds
+  alert('Pomodoro started — 25 minutes. Focus!');
+  timer = setInterval(()=>{
+    remaining--; if(remaining<=0){ clearInterval(timer); timer=null; playBell(); alert('Session complete — take a 5-min break!'); }
+  },1000);
+});
+
+function playBell(){ try{ const a = new (window.AudioContext||window.webkitAudioContext)(); const o=a.createOscillator(); const g=a.createGain(); o.type='sine'; o.frequency.value=600; o.connect(g); g.connect(a.destination); g.gain.value=0; o.start(); g.gain.linearRampToValueAtTime(0.05,a.currentTime+0.02); g.gain.linearRampToValueAtTime(0,a.currentTime+0.6); o.stop(a.currentTime+0.62);}catch(e){} }
+
+// Download current HTML
+document.getElementById('downloadHTML').addEventListener('click', ()=>{
+  const html = '<!doctype html>'+document.documentElement.innerHTML;
+  const blob = new Blob([html], {type: 'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download = 'study-vibes.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+// Smooth scroll for nav
+document.querySelectorAll('nav a').forEach(a=>{
+  a.addEventListener('click', e=>{ e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'}); });
+});
+</script></body>
+</html>
